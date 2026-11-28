@@ -58,7 +58,7 @@ def _addon_source(ref: str) -> str:
         return (ROOT / "addon.py").read_text(encoding="utf-8")
     try:
         return subprocess.run(["git", "show", f"{ref}:addon.py"], cwd=ROOT, capture_output=True,
-                              text=True, check=True).stdout
+                              encoding="utf-8", check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         pytest.skip(f"addon.py at {ref} isn't available (shallow clone?)")
 
